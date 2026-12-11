@@ -1,37 +1,20 @@
-## Install FullQuarantine on Linux with Vencord desktop
+# FullQuarantine
 
-These steps assume you already have the Vencord source checkout at `/home/ghost/Vencord-src` and the plugin file at `/home/ghost/Downloads/FullQuarantine.plugin.ts`.
+A Vencord user plugin that hides every message from users you choose, on your client only. Nothing changes for anyone else.
 
-1. **Quit Discord completely.**
+Right-click a user's name or avatar and pick **Quarantine user**. Pick **Remove from quarantine** to undo it. The list is stored locally.
 
-2. **Copy the plugin into Vencord’s user plugin folder:**
+## Install
 
-```bash
-mkdir -p /home/ghost/Vencord-src/src/userplugins/fullQuarantine
-cp /home/ghost/Downloads/FullQuarantine.plugin.ts /home/ghost/Vencord-src/src/userplugins/fullQuarantine/index.tsx
-```
+You need a Vencord source checkout (see the [Vencord docs](https://docs.vencord.dev/installing/custom-plugins/)).
 
-If the downloaded file has a different name or location, change the first path to match.
+1. Quit Discord.
+2. Copy `index.tsx` into `Vencord/src/userplugins/fullQuarantine/index.tsx`.
+3. In the Vencord folder run `pnpm build`, then `pnpm inject` and pick your Discord install.
+4. Reopen Discord and enable **FullQuarantine** under Settings → Vencord → Plugins.
 
-3. **Open a terminal in the Vencord source folder and build:**
+The browser extension version of Vencord can't load custom plugins.
 
-```bash
-cd /home/ghost/Vencord-src
-PATH=/home/ghost/.cache/codex-runtimes/bin:/home/ghost/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:$PATH pnpm build
-```
+## License
 
-Wait for it to finish. Continue only if it reports a successful build.
-
-4. **Inject the build into Discord:**
-
-```bash
-PATH=/home/ghost/.cache/codex-runtimes/bin:/home/ghost/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:$PATH pnpm inject
-```
-
-In the installer, select your Discord installation and press **Enter** to confirm.
-
-5. **Reopen Discord.** Go to **User Settings → Vencord → Plugins** and enable **FullQuarantine**.
-
-6. **Right-click a user’s name or avatar** and select **Quarantine user**. To undo it, open their context menu again and select **Remove from quarantine**.
-
-This installs it for **Vencord desktop on this laptop**. The regular Vencord Chrome extension cannot load this custom plugin file directly. Quarantine hides messages on your client only.
+GPL-3.0-or-later, same as Vencord.
